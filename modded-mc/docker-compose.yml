@@ -1,0 +1,20 @@
+services:
+  minecraft:
+    image: itzg/minecraft-server
+    container_name: minecraft-md
+    ports:
+      - "25684:25565"
+      - "25576:25575"
+    environment:
+      EULA: "TRUE"
+      RCON_PASSWORD: "dsfhdskfdsdf"
+      ENABLE_RCON: "true"
+      TYPE: "FORGE"
+      VERSION: "1.20.1"
+      FORGE_VERSION: "47.4.0"
+      RCON_PORT: 25575
+      MEMORY: "8G"
+      # Add any other environment variables you need here
+    volumes:
+      - /home/ubuntu/modded-mc/data:/data
+    restart: unless-stopped
